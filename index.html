@@ -248,8 +248,9 @@
                 document.getElementById('tripForm').reset();
             })
             .catch(function (error) {
-                console.error('EmailJS error:', error);
-                alert('Could not send the confirmation email. Please check the email address and try again.');
+    console.error('EmailJS error:', error);
+    alert('Could not send the email.\n\nReason: ' + (error.text || error.message || JSON.stringify(error)));
+})
             })
             .finally(function () {
                 submitBtn.disabled = false;
