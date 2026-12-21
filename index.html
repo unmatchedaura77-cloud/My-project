@@ -198,12 +198,12 @@
 </footer>
 
 <!-- JavaScript -->
+
+<!-- JavaScript -->
 <script>
-    // ===== REPLACE THESE 3 VALUES WITH YOUR OWN FROM EMAILJS =====
     const EMAILJS_PUBLIC_KEY  = '4ZUG_-tm452cIZe6n';
     const EMAILJS_SERVICE_ID  = 'service_cq124kb';
     const EMAILJS_TEMPLATE_ID = 'template_41attzj';
-    // =============================================================
 
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
@@ -215,6 +215,7 @@
     document.getElementById('tripForm').addEventListener('submit', function (e) {
         e.preventDefault();
 
+        const form    = this;
         const email   = document.getElementById('inputEmail4').value;
         const dest    = document.getElementById('destinationSelect').value;
         const date    = document.getElementById('travelDate').value;
@@ -223,11 +224,10 @@
         const city    = document.getElementById('inputCity').value;
         const promo   = document.getElementById('promoCheck').checked;
 
-        const submitBtn = this.querySelector('button[type="submit"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Booking...';
 
-        // Variable names must match the {{placeholders}} in your EmailJS template
         const params = {
             to_email: email,
             destination: dest,
@@ -245,12 +245,11 @@
                     ' traveler(s)</strong> on <strong>' + date + '</strong> has been reserved.</p>' +
                     '<p class="mb-0">A confirmation email has been sent to <strong>' + email + '</strong>.</p>';
                 new bootstrap.Modal(document.getElementById('bookingModal')).show();
-                document.getElementById('tripForm').reset();
+                form.reset();
             })
             .catch(function (error) {
-    console.error('EmailJS error:', error);
-    alert('Could not send the email.\n\nReason: ' + (error.text || error.message || JSON.stringify(error)));
-})
+                console.error('EmailJS error:', error);
+                alert('Could not send the email.\n\nReason: ' + (error.text || error.message || JSON.stringify(error)));
             })
             .finally(function () {
                 submitBtn.disabled = false;
@@ -258,7 +257,6 @@
             });
     });
 </script>
-
 
 
 </body>
